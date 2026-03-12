@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokémon Habitat Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Pokémon Habitat Guide</h1>
+        <div class="controls">
+            <select id="itemsPerPage">
+                <option value="20">20개씩 보기</option>
+                <option value="50">50개씩 보기</option>
+                <option value="100">100개씩 보기</option>
+            </select>
+            <div id="paginationTop" class="pagination"></div>
+        </div>
+    </header>
+    <main id="habitatList" class="card-container"></main>
+    <footer><div id="paginationBottom" class="pagination"></div></footer>
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
