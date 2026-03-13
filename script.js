@@ -1,14 +1,31 @@
 let currentPage = 1;
 let itemsPerPage = 20;
+let filterQuery = '';
 
 const listEl = document.getElementById('habitatList');
 const pTop = document.getElementById('paginationTop');
 const pBot = document.getElementById('paginationBottom');
 
+function getFilteredData() {
+    if (!filterQuery) return HABITAT_DATA;
+    const q = filterQuery.toLowerCase();
+    return HABITAT_DATA.filter(item =>
+        item.conds.some(c => c.toLowerCase().includes(q))
+    );
+}
+
 function render() {
     listEl.innerHTML = '';
+    const filtered = getFilteredData();
     const start = (currentPage - 1) * itemsPerPage;
-    const items = HABITAT_DATA.slice(start, start + itemsPerPage);
+    const items = filtered.slice(start, start + itemsPerPage);
+
+    const countEl = document.getElementById('filterCount');
+    if (filterQuery) {
+        countEl.textContent = `${filtered.length} result${filtered.length !== 1 ? 's' : ''}`;
+    } else {
+        countEl.textContent = '';
+    }
 
     items.forEach(item => {
         const card = document.createElement('div');
@@ -30,11 +47,11 @@ function render() {
         `;
         listEl.appendChild(card);
     });
-    updatePagination();
+    updatePagination(filtered.length);
 }
 
-function updatePagination() {
-    const total = Math.ceil(HABITAT_DATA.length / itemsPerPage);
+function updatePagination(totalItems) {
+    const total = Math.ceil(totalItems / itemsPerPage);
     let btns = [];
     for (let i = 1; i <= total; i++) {
         if (i === 1 || i === total || (i >= currentPage - 2 && i <= currentPage + 2)) {
@@ -57,6 +74,16 @@ document.getElementById('itemsPerPage').addEventListener('change', (e) => {
     itemsPerPage = parseInt(e.target.value);
     currentPage = 1;
     render();
+});
+
+document.getElementById('condSearch').addEventListener('input', (e) => {
+    filterQuery = e.target.value.trim();
+    currentPage = 1;
+    render();
+});
+
+window.addEventListener('scroll', () => {
+    document.getElementById('topBtn').style.display = window.scrollY > 300 ? 'block' : 'none';
 });
 
 render();

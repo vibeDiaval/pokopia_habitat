@@ -18,8 +18,13 @@
             <div id="paginationTop" class="pagination"></div>
         </div>
     </header>
+    <div class="filter-bar">
+        <input type="text" id="condSearch" placeholder="Search by condition (e.g. Campfire, Water)">
+        <span id="filterCount"></span>
+    </div>
     <main id="habitatList" class="card-container"></main>
     <footer><div id="paginationBottom" class="pagination"></div></footer>
+    <button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲ Top</button>
     <script src="data.js"></script>
     <script src="script.js"></script>
 </body>
